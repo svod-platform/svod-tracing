@@ -1,0 +1,16 @@
+[package]
+name = "svod-tracing"
+version = "0.1.0"
+edition = "2024"
+description = "Shared W3C trace context for SVOD services and plugin processes."
+license = "Apache-2.0"
+repository = "https://github.com/svod-platform/svod-tracing"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[dependencies]
+tokio = { version = "1.55.0", features = ["rt"] }
+tracing = "0.1"
+uuid = { version = "1", features = ["v4"] }
