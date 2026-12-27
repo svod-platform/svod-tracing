@@ -129,7 +129,7 @@ def registry_index(name: str) -> list[dict]:
 def matching(records: list[dict], req: str) -> list[dict]:
     accepts = requirement(req)
     return sorted(
-        (row for row in records if not row["yanked"] and VERSION.fullmatch(row["vers"]) and accepts(row["vers"])),
+        (row for row in records if not row["yanked"] and row.get("availability", "available") == "available" and VERSION.fullmatch(row["vers"]) and accepts(row["vers"])),
         key=lambda row: stable(row["vers"]), reverse=True,
     )
 
@@ -458,7 +458,7 @@ def main():
         for attempt in range(24):
             rows = [r for r in registry_index(args.name) if r["vers"] == args.version]
             if rows:
-                if rows[0]["cksum"] != args.checksum or rows[0]["yanked"]:
+                if rows[0]["cksum"] != args.checksum or rows[0]["yanked"] or rows[0].get("availability", "available") != "available":
                     raise ReleaseError("Published registry checksum or state differs from verified package")
                 print(f"Verified published {args.name} {args.version} with expected checksum")
                 return
